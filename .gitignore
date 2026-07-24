@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.egg
+
+# Sanal ortamlar
+.venv/
+venv/
+env/
+ENV/
+
+# PyInstaller derleme çıktıları
+build/
+dist/
+*.spec
+
+# Aracın ürettiği çıktılar (depoya konmaz)
+cikti/
+sonuc/
+calistirma.log
+.checkpoint_cek.json
+.checkpoint_cek.json.gecici
+.checkpoint_kayitlar.jsonl
+trdizin_ham_*.json
+trdizin_*.csv
+trdizin_wos_*.txt
+trdizin_*.ris
+calisma_ustverisi_*.json
+
+# İşletim sistemi / editör / R
+.DS_Store
+Thumbs.db
+.Rhistory
+.RData
+.idea/
+.vscode/

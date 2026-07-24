@@ -1,0 +1,84 @@
+name: Uygulama derleme (mac + windows)
+
+# Tetikleyiciler:
+#  - "v" ile başlayan bir sürüm etiketi atıldığında (ör. git tag v1.0.0 && git push --tags)
+#  - Actions sekmesinden elle ("Run workflow")
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # sürüm etiketinde Release oluşturup dosya eklemek için
+
+jobs:
+  derle:
+    name: ${{ matrix.os }} üzerinde derle
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bağımlılıkları yükle
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Testleri çalıştır
+        run: python -m unittest discover -s testler -v
+
+      - name: Uygulamayı derle (macOS .app)
+        if: runner.os == 'macOS'
+        run: pyinstaller --noconfirm --windowed --name VeriKopru --icon assets/icon.icns arayuz.py
+
+      - name: Sürüm ve görünen adı Info.plist'e işle (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          VER=$(python -c "from verikopru.surum import SURUM; print(SURUM)")
+          PLIST="dist/VeriKopru.app/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VER" "$PLIST" \
+            || /usr/libexec/PlistBuddy -c "Add :CFBundleShortVersionString string $VER" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $VER" "$PLIST" \
+            || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string $VER" "$PLIST"
+          # Uygulama menüsünde (ve Gizle/Çık öğelerinde) doğru Türkçe ad görünsün.
+          /usr/libexec/PlistBuddy -c "Set :CFBundleName VeriKöprü" "$PLIST" \
+            || /usr/libexec/PlistBuddy -c "Add :CFBundleName string VeriKöprü" "$PLIST"
+
+      - name: Uygulamayı derle (Windows .exe)
+        if: runner.os == 'Windows'
+        run: pyinstaller --noconfirm --windowed --onefile --name VeriKopru --icon assets/icon.ico arayuz.py
+
+      - name: Paketle (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          cd dist
+          zip -r ../VeriKopru-macos.zip "VeriKopru.app"
+
+      - name: Paketle (Windows)
+        if: runner.os == 'Windows'
+        run: Compress-Archive -Path dist\VeriKopru.exe -DestinationPath VeriKopru-windows.zip
+
+      - name: Yapıtı yükle (Actions çalışmasından indirilebilir)
+        uses: actions/upload-artifact@v4
+        with:
+          name: VeriKopru-${{ runner.os }}
+          path: VeriKopru-*.zip
+          if-no-files-found: error
+
+      - name: Sürüme ekle (yalnızca etiket atıldığında)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: VeriKopru-*.zip

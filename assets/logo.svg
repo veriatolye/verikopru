@@ -1,0 +1,26 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VeriKöprü">
+  <title>VeriKöprü</title>
+  <desc>Koyu lacivert bir uygulama karosunda: solda tek bir kaynak düğümü, bir köprü kemeriyle sağdaki küçük düğüm ağına bağlanır; veri köprüsü.</desc>
+  <rect x="0" y="0" width="256" height="256" rx="58" fill="#16243F"/>
+  <g transform="translate(128 132) scale(3.05)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- köprü: kemer + tabliye + askılar -->
+    <g stroke="#EAEEF6" fill="none">
+      <path d="M-28 2 Q-8 -24 14 2" stroke-width="1.6"/>
+      <path d="M-30 9 L16 9" stroke-width="1.5"/>
+      <path d="M-14 9 L-14 -8" stroke-width="1.2"/>
+      <path d="M-2 9 L-2 -14" stroke-width="1.2"/>
+    </g>
+    <!-- ağ: köprü ucundan açılan düğümler -->
+    <g stroke="#EAEEF6" stroke-width="1.5" fill="none">
+      <path d="M14 2 L24 -12"/>
+      <path d="M24 -12 L36 0"/>
+      <path d="M36 0 L26 14"/>
+      <path d="M24 -12 L26 14"/>
+    </g>
+    <!-- düğümler -->
+    <circle cx="-34" cy="2" r="5" fill="#F2A33C"/>
+    <circle cx="24" cy="-12" r="4" fill="#5BD0C4"/>
+    <circle cx="36" cy="0" r="3.4" fill="#EAEEF6"/>
+    <circle cx="26" cy="14" r="4" fill="#5BD0C4"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "terimler": ["deprem", "afet"],
+  "mantik": "VEYA",
+  "alan_kapsami": "anahtar_kelime",
+  "sirala": "publicationYear-DESC",
+  "limit": 100,
+  "fasetler": {
+    "facet-database": ["SOCIAL"]
+  },
+  "yil_min": 2015,
+  "yil_max": 2024,
+  "diller": ["TUR", "ENG"],
+  "erisim": null,
+  "turler": [],
+  "referans_cek": false,
+  "de_dili": "ikisi",
+  "tercih_dili": "TUR",
+  "istek_bekleme": 1.0,
+  "azami_deneme": 5,
+  "zaman_asimi": 30,
+  "out_dir": "cikti",
+  "uretilecek": ["ham", "csv", "aggregations", "wos", "atif", "ustveri"]
+}
